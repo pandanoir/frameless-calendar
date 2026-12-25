@@ -183,7 +183,7 @@ def get_calendar_image(width, height, now, event_list, national_holiday_list):
             if holiday.start_at < date_datetime + timedelta(days=1) and
             date_datetime < holiday.end_at]
         paid_leave = [event[0] for event in events
-                      if event is not None and event[0].title == "有給"]
+                      if event is not None and event[0].title in ("有給", "年末年始", "年末年始休み")]
         is_holiday = date.weekday() == 6 or len(holidays + paid_leave) > 0
 
         # 日付を描画
